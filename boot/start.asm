@@ -18,14 +18,27 @@ _alto_f:
     hlt
     jmp _alto_f
 
+; =================================
+; Why is this a whole subsystem?!
+; String Printing subsystem v1.1
+; =================================
 _puts_f:
+    push ax
+    push si
+
+_puts_f_loop:
     mov al, [si]
     cmp al, 0
-    je _alto_f   ; XXX: Should back to after it was called in start
+    je _puts_f_done
     mov ah, 0x0E
     int 0x10
     inc si
-    jmp _puts_f
+    jmp _puts_f_loop
+
+_puts_f_done:
+    pop si
+    pop ax
+    ret
 
 _mesg_d: db "Boot sector loaded", 0
 
