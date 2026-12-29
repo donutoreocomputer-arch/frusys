@@ -13,7 +13,7 @@ image:
 	truncate -s 1440k $(IMG)
 
 clean:
-	rm $(BIN) $(IMG) start.lst
+	rm $(BIN) $(IMG) start.lst kernel.lst $(BIN2)
 
 boot:
 	qemu-system-i386 -drive if=ide,format=raw,file=$(IMG)
